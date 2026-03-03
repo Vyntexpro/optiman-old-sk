@@ -1,0 +1,113 @@
+menu "Example Configuration"
+
+config ROUTER_SSID
+    string "Router SSID"
+        default "ROUTER_SSID"
+        help
+            Router SSID.
+
+config ROUTER_PASSWORD
+    string "Router password"
+        default "ROUTER_PASSWORD"
+        help
+            Router password.
+
+config TASK_DEFAULT_PRIORITY
+    int "Task Priority"
+    default "6"
+    help
+        Task Priority
+
+config SERVER_IP
+    string "Server IP address"
+        default "192.168.0.1"
+        help
+            Server IP address.
+
+config SERVER_PORT
+    int "Server port"
+        default "8081"
+        help
+            Server port.
+
+endmenu
+
+
+
+
+menu "Example Configuration"
+
+    config EXAMPLE_FIRMWARE_UPGRADE_URL
+        string "firmware upgrade url endpoint"
+        default "https://192.168.0.3:8070/hello_world.bin"
+        help
+            URL of server which hosts the firmware
+            image.
+
+    config EXAMPLE_FIRMWARE_UPGRADE_URL_FROM_STDIN
+        bool
+        default y if EXAMPLE_FIRMWARE_UPGRADE_URL = "FROM_STDIN"
+
+    config EXAMPLE_SKIP_COMMON_NAME_CHECK
+        bool "Skip server certificate CN fieldcheck"
+        default n
+        help
+            This allows you to skip the validation of OTA server certificate CN field.
+
+    config EXAMPLE_FIRMWARE_UPGRADE_BIND_IF
+        bool "Support firmware upgrade bind specified interface"
+        default n
+        help
+            This allows you to bind specified interface in OTA example.
+
+    choice EXAMPLE_FIRMWARE_UPGRADE_BIND_IF_TYPE
+        prompt "Choose OTA data bind interface"
+        default EXAMPLE_FIRMWARE_UPGRADE_BIND_IF_STA
+        depends on EXAMPLE_FIRMWARE_UPGRADE_BIND_IF
+        help
+            Select which interface type of OTA data go through.
+
+        config EXAMPLE_FIRMWARE_UPGRADE_BIND_IF_STA
+            bool "Bind wifi station interface"
+            depends on EXAMPLE_CONNECT_WIFI
+            help
+                Select wifi station interface to pass the OTA data.
+
+        config EXAMPLE_FIRMWARE_UPGRADE_BIND_IF_ETH
+            bool "Bind ethernet interface"
+            depends on EXAMPLE_CONNECT_ETHERNET
+            help
+                Select ethernet interface to pass the OTA data.
+    endchoice
+endmenu
+
+menu "HAWKBIT CONFIGRATION"
+
+    config HAWKBIT_SERVER_PATH
+        string "Hawkbit url"
+        default ""
+        help
+            URL of server which hosts the firmware
+            image.
+    config CONTROLLER_ID
+        string "Controller Id"
+        default ""
+        help
+            Controller ID of target.
+    config SECURITY_TOKEN_TYPE
+            string "Security Token Type"
+            default ""
+            help
+                Select Between the TargetToken or GatewayToken.           
+    config SECURITY_TOKEN
+            string "Security Token"
+            default ""
+            help
+                Token Number. 
+    config HAWKBIT_TENANTS 
+            string "Hawkbit Tenant"
+            default ""
+            help
+                Hawkbit Tenants. 
+                
+endmenu

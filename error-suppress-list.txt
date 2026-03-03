@@ -1,0 +1,81 @@
+//--------------------------------------------------------------------------
+//This is the list of all checks that are to be suppressed
+//
+//If, when you run Cppcheck, one of the suppressions isn't matched
+//(there weren't any of that warning type, so the suppression wasn't needed)
+//you'll get a worrying-looking message;
+// e.g. information: Unmatched suppression: variableScope
+//--------------------------------------------------------------------------
+// Class
+memsetClassFloat
+fflushOnInputStream
+noConstructor
+noExplicitConstructor
+copyCtorPointerCopying
+noCopyConstructor
+noDestructor
+uninitMemberVar
+uninitMemberVarPrivate
+uninitDerivedMemberVar
+uninitDerivedMemberVarPrivate
+missingMemberCopy
+memsetClass
+mallocOnClassWarning
+mallocOnClassError
+memsetClassReference
+memsetClassFloat
+virtualDestructor
+useInitializationList
+selfInitialization
+copyCtorAndEqOperator
+pureVirtualCall
+virtualCallInConstructor
+unsafeClassRefMember
+missingOverride
+duplInheritedMember
+initializerList
+functionStatic
+functionConst
+operatorEqToSelf
+unusedPrivateFunction
+operatorEqVarError
+noOperatorEq
+exceptThrowInDestructor
+unsafeClassCanLeak
+ConfigurationNotChecked
+
+//--------------------------------------------------------------------------
+//Boost
+boostForeachError
+
+
+//--------------------------------------------------------------------------
+//Exception Safty
+exceptRethrowCopy
+catchExceptionByValue
+throwInNoexceptFunction
+unhandledExceptionSpecification
+rethrowNoCurrentException
+
+//--------------------------------------------------------------------------
+//STL Usage
+redundantIfRemove
+reademptycontainer
+stlcstrthrow
+stlcstrParam
+stlcstrReturn
+stlcstr
+stlFindInsert
+stlIfStrFind
+stlIfFind
+stlBoundaries
+stlSize
+StlMissingComparison
+knownEmptyContainer
+
+//--------------------------------------------------------------------------
+// These suppressions may not be disabled even transitioning to a cleaner codebase.
+//--------------------------------------------------------------------------
+unusedFunction
+missingInclude
+unmatchedSuppression
